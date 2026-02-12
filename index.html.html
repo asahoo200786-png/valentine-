@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Pookiee ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+  text-align:center;
+  background:
+  linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+  url('https://imgs.search.brave.com/G2uLw-EeoONcayNrRtvoWNZZUtuQEOfnSv5zmbNTEJg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJzLmNvbS9p/bWFnZXMvaGQvdmFs/ZW50aW5lcy1kYXkt/ZGVza3RvcC1mc2Vy/bGZ0MTF3d3RibHdm/LmpwZw');
+  background-size:cover;
+  background-position:center;
+}
+
+.hidden{display:none}
+
+/* Envelope */
+.envelope{
+  width:280px;
+  height:180px;
+  background:white;
+  position:relative;
+  border-radius:10px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+.flap{
+  position:absolute;
+  top:-90px;
+  left:0;
+  width:0;
+  height:0;
+  border-left:140px solid transparent;
+  border-right:140px solid transparent;
+  border-bottom:90px solid white;
+  transform-origin:bottom;
+  transition:0.4s;
+}
+.thread{
+  position:absolute;
+  bottom:-90px;
+  left:50%;
+  width:4px;
+  height:90px;
+  background:white;
+  transform:translateX(-50%);
+  cursor:grab;
+}
+.thread::after{
+  content:"🎀";
+  position:absolute;
+  bottom:-25px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:22px;
+}
+
+/* Cards */
+.card,.box{
+  background:rgba(0,0,0,0.35);
+  padding:30px;
+  border-radius:20px;
+  width:90%;
+  max-width:400px;
+  backdrop-filter:blur(8px);
+}
+
+button{
+  padding:12px 20px;
+  margin:8px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  cursor:pointer;
+  background:#ff4d6d;
+  color:white;
+  transition:0.2s;
+}
+button:hover{transform:scale(1.05)}
+.yes{background:#4CAF50}
+.no{background:#f44336; position:relative}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  top:0;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(720deg);opacity:0}
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  font-size:20px;
+  animation:floatUp 3s ease forwards;
+}
+@keyframes floatUp{
+  to{transform:translateY(-200px);opacity:0}
+}
+
+/* FINAL VALENTINE CARD */
+.val-card{
+  position:relative;
+  width:600px;
+  height:750px;
+  background:#ff4d6d;
+  padding:60px 40px;
+  text-align:center;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+.val-card h1{
+  font-family:'Great Vibes',cursive;
+  font-size:64px;
+  color:#b22222;
+  margin:200px 0 20px;
+}
+.val-card p{
+  color:#b22222;
+  font-family:'Playfair Display',serif;
+}
+
+/* Decorative Hearts */
+.big-heart{
+  position:absolute;
+  width:160px;
+  height:140px;
+  background:repeating-radial-gradient(
+    circle at center,
+    transparent 0px,
+    transparent 6px,
+    #b22222 7px,
+    #b22222 9px
+  );
+  clip-path:path("M80 140 C20 90, 0 50, 40 20 C60 5, 80 30, 80 40 C80 30, 100 5, 120 20 C160 50, 140 90, 80 140 Z");
+}
+.link-btn{
+  display:inline-block;
+  padding:12px 20px;
+  margin-top:10px;
+  border-radius:20px;
+  text-decoration:none;
+  background:#b22222;
+  color:white;
+}
+.top-right{top:20px;right:20px}
+.top-left{top:120px;left:20px}
+.bottom-right{bottom:20px;right:20px}
+</style>
+</head>
+<body>
+
+<!-- STEP 1 -->
+<div id="step1">
+  <div class="envelope">
+    <div class="flap" id="flap"></div>
+    <div class="thread" id="thread"></div>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="hidden">
+  <div class="card">
+    <h2>Hey pookiee 🥺<br>can I ask u smth??</h2>
+    <button class="yes" onclick="goPage(1)">Yes 💖</button>
+    <button class="no" id="noBtn">No 😩</button>
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div id="step3" class="hidden">
+
+<div class="box" id="page1">
+<h2>kya khana pasand karoge?? 😋</h2>
+<button onclick="goPage(2)">🍫 Chocolates</button>
+<button onclick="goPage(2)">🎂 Cake</button>
+<button onclick="goPage(2)">🥧 Pie</button>
+<button onclick="goPage(2)">🍦 Ice Cream</button>
+<button onclick="goPage(2)">EVERYTHING</button>
+</div>
+
+<div class="box hidden" id="page2">
+<h2>Final choice 😏</h2>
+<button >     </button>
+<button >     </button>
+<button >     </button>
+<button onclick="goPage(3)">No, I don't want anything 😊</button>
+</div>
+
+<div class="box hidden" id="page3">
+<h2>Final choice 😏</h2>
+<button onclick="goPage(4)">Me 😌</button>
+<button onclick="goPage(4)">Me 🥰</button>
+<button onclick="goPage(4)">Me 😘</button>
+<button onclick="goPage(4)">No, I don't want anything 😊</button>
+</div>
+
+
+
+<div class="box hidden" id="page4">
+    <h2>For You ❤️</h2>
+    <p>You deserve everything… but mostly me 😌💖</p>
+    <a href="ishavkipyarigandd.html" class="link-btn">
+    Go to Another Page
+  </a>
+  </div>
+
+<!-- FINAL PAGE -->
+<div class="hidden" id="page4">
+  <div class="val-card">
+    <div class="big-heart top-right"></div>
+    <div class="big-heart top-left"></div>
+    <div class="big-heart bottom-right"></div>
+
+    <h1>Happy<br>Valentine's<br>Day!!</h1>
+    <p>Wishing you a day filled with love,<br>happiness, and me forever 😌💖</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+const thread=document.getElementById("thread");
+const flap=document.getElementById("flap");
+let startY=0,pulling=false,activated=false;
+
+thread.addEventListener("pointerdown",e=>{
+  pulling=true;
+  startY=e.clientY;
+});
+document.addEventListener("pointermove",e=>{
+  if(!pulling||activated)return;
+  let d=e.clientY-startY;
+  if(d>0){
+    thread.style.height=90+d+"px";
+    flap.style.transform=`rotateX(${Math.min(d,120)}deg)`;
+  }
+  if(d>140) activate();
+});
+document.addEventListener("pointerup",()=>pulling=false);
+
+function activate(){
+  activated=true;
+  explode();
+  setTimeout(()=>{
+    step1.classList.add("hidden");
+    step2.classList.remove("hidden");
+  },1500);
+}
+
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter",()=>{
+  const x=(Math.random()-0.5)*300;
+  const y=(Math.random()-0.5)*200;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+function goPage(n){
+  step2.classList.add("hidden");
+  step3.classList.remove("hidden");
+  for(let i=1;i<=3;i++){
+    document.getElementById("page"+i).classList.add("hidden");
+  }
+  document.getElementById("page"+n).classList.remove("hidden");
+}
+
+function explode(){
+  for(let i=0;i<120;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=(Math.random()*2+1)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
